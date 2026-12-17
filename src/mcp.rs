@@ -434,7 +434,8 @@ fn parse_cached_schema_file(
         }
     };
 
-    let val: Value = match serde_json::from_str(&raw) {
+    let trimmed = raw.strip_prefix('\u{feff}').unwrap_or(&raw);
+    let val: Value = match serde_json::from_str(trimmed) {
         Ok(v) => v,
         Err(err) => {
             issues.push(ParseIssue {
@@ -645,7 +646,8 @@ fn parse_json_transport(cfg: &Map<String, Value>) -> (McpTransport, Option<Strin
 }
 
 fn parse_toml_config(raw: &str, display: &str, scope: Scope, out: &mut McpLoadResult) {
-    let root: toml::Value = match toml::from_str(raw) {
+    let trimmed = raw.strip_prefix('\u{feff}').unwrap_or(raw);
+    let root: toml::Value = match toml::from_str(trimmed) {
         Ok(v) => v,
         Err(err) => {
             out.issues.push(ParseIssue {
@@ -729,6 +731,7 @@ fn parse_toml_config(raw: &str, display: &str, scope: Scope, out: &mut McpLoadRe
 
 /// Strips // and /* */ comments and trailing commas from JSONC editor configs.
 pub fn strip_jsonc(input: &str) -> String {
+    let input = input.strip_prefix('\u{feff}').unwrap_or(input);
     let bytes = input.as_bytes();
     let mut no_comments = String::with_capacity(input.len());
     let mut i = 0;
@@ -947,12 +950,7 @@ mod tests {
 
     #[test]
     fn strips_jsonc_comments_and_trailing_commas() {
-        let src = r#"{
-            // comment with "quote"
-            "servers": {
-                "demo": { "label": "café", "url": "https://example.com/mcp", /* trailing */ },
-            },
-        }"#;
+        let src = "\u{feff}{\n            // comment with \"quote\"\n            \"servers\": {\n                \"demo\": { \"label\": \"café\", \"url\": \"https://example.com/mcp\", /* trailing */ },\n            },\n        }";
         let parsed: Value = serde_json::from_str(&strip_jsonc(src)).unwrap();
         assert_eq!(parsed["servers"]["demo"]["label"], "café");
         assert_eq!(parsed["servers"]["demo"]["url"], "https://example.com/mcp");

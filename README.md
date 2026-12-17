@@ -202,6 +202,11 @@ Checks standard user-level locations when present under the home and platform co
 
 By default `ctxdu` performs read-only filesystem inspection and makes no network requests or subprocess calls. Live MCP introspection only runs when you explicitly pass `--probe-mcp`, spawns stdio commands directly without a shell, enforces `--probe-timeout`, and terminates each child process before returning. Environment variable values and HTTP header values from MCP configs are never written to stdout, JSON, or Markdown output.
 
+## Companion tools
+
+- [cmdfence](https://github.com/RangRangg/cmdfence): command policy wrapper, streaming secret redactor, and JSONL audit log for AI coding agents.
+- [symatlas](https://github.com/RangRangg/symatlas): parallel repository symbol map, dependency graph generator, and stdio MCP server.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
