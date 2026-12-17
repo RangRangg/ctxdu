@@ -1,0 +1,32 @@
+{
+  "tools": [
+    {
+      "name": "read_file",
+      "description": "Read the UTF-8 contents of a file inside the allowed workspace directory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Relative or absolute path to the target file."
+          }
+        },
+        "required": ["path"]
+      }
+    },
+    {
+      "name": "list_directory",
+      "description": "List files and subdirectories inside a workspace path.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Directory path to inspect."
+          }
+        },
+        "required": ["path"]
+      }
+    }
+  ]
+}

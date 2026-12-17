@@ -1,0 +1,6 @@
+---
+description: Rust error handling rules for backend crates
+globs: "**/*.rs"
+alwaysApply: false
+---
+Return `Result` from fallible functions. Use `thiserror` for library error enums and reserve `anyhow` for binary entrypoints.

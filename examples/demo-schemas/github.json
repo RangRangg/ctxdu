@@ -1,0 +1,17 @@
+{
+  "tools": [
+    {
+      "name": "search_issues",
+      "description": "Search repository issues and pull requests with optional label and state filters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": { "type": "string", "description": "Owner/name pair." },
+          "query": { "type": "string", "description": "Search terms." },
+          "state": { "type": "string", "enum": ["open", "closed", "all"] }
+        },
+        "required": ["repo", "query"]
+      }
+    }
+  ]
+}

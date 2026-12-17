@@ -1,0 +1,31 @@
+[package]
+name = "ctxdu"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Inspect token overhead across AI coding agent rules, skills, and MCP server schemas"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/RangRangg/ctxdu"
+keywords = ["cli", "mcp", "llm", "tokens", "ai-agents"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.6", features = ["derive"] }
+dirs = "7.0"
+globset = "0.4"
+ignore = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tiktoken-rs = "0.12"
+toml = "1.2"
+
+[dev-dependencies]
+tempfile = "3.19"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

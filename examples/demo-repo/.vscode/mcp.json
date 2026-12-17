@@ -1,0 +1,12 @@
+{
+  // Shared workspace MCP config
+  "servers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."],
+    },
+    "docs": {
+      "url": "https://example.com/mcp",
+    },
+  },
+}
